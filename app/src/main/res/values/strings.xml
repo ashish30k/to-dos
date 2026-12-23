@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">To-Dos</string>
+    <string name="app_functions_display_description">Create, view, update, complete, and delete tasks in your personal To-Dos list.</string>
+</resources>

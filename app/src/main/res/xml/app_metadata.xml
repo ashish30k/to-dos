@@ -1,0 +1,3 @@
+<AppFunctionAppMetadata xmlns:appfn="http://schemas.android.com/apk/androidx.appfunctions"
+    appfn:instructions="This app manages a personal offline Todo task list. Agents can create tasks, list tasks (all, active, or done), mark tasks complete or incomplete, update a task title or notes, and delete tasks by ID. Call listTasks first to discover existing task IDs before updating, completing, or deleting a task."
+    appfn:displayDescription="@string/app_functions_display_description" />
