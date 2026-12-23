@@ -15,6 +15,28 @@ val localProperties =
     }
   }
 
+val versionProperties =
+  Properties().apply {
+    val file = rootProject.file("version.properties")
+    require(file.isFile) { "Missing version.properties at ${file.absolutePath}" }
+    file.inputStream().use { load(it) }
+  }
+
+val versionMajor = versionProperties.getProperty("VERSION_MAJOR").toInt()
+val versionMinor = versionProperties.getProperty("VERSION_MINOR").toInt()
+val versionPatch = versionProperties.getProperty("VERSION_PATCH").toInt()
+val versionBuild =
+  (project.findProperty("versionBuild") as String?)?.toInt()
+    ?: versionProperties.getProperty("VERSION_BUILD").toInt()
+
+require(versionMinor in 0..99) { "VERSION_MINOR must be 0..99, got $versionMinor" }
+require(versionPatch in 0..99) { "VERSION_PATCH must be 0..99, got $versionPatch" }
+require(versionBuild in 0..99) { "VERSION_BUILD must be 0..99, got $versionBuild" }
+
+val computedVersionCode =
+  versionMajor * 1_000_000 + versionMinor * 10_000 + versionPatch * 100 + versionBuild
+val computedVersionName = "$versionMajor.$versionMinor.$versionPatch"
+
 android {
   namespace = "com.example.todoapp"
   compileSdk = 37
@@ -22,8 +44,8 @@ android {
     applicationId = "com.ashish.todos"
     minSdk = 26
     targetSdk = 36
-    versionCode = 1
-    versionName = "1.0"
+    versionCode = computedVersionCode
+    versionName = computedVersionName
   }
 
   signingConfigs {
@@ -49,7 +71,8 @@ android {
   buildTypes {
     release {
       signingConfig = signingConfigs.findByName("release")
-      isMinifyEnabled = false
+      isMinifyEnabled = true
+      isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
   }
