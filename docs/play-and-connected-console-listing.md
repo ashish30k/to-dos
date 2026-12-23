@@ -21,5 +21,6 @@
   - @To-Dos add buy groceries to my tasks
   - @To-Dos show my active tasks
   - Mark my groceries task as done on To-Dos
-- **Privacy Policy URL:** *(Host `docs/privacy-policy.md` on GitHub Pages / Google Sites and paste the public HTTPS URL)*
-- **Terms of Service URL:** *(Same public site or simple terms page HTTPS URL)*
+- **Privacy Policy URL:** `https://ashish30k.github.io/to-dos/privacy-policy.html`
+- **Terms of Service URL:** `https://ashish30k.github.io/to-dos/terms-of-service.html`
+- **Website URL (optional):** `https://ashish30k.github.io/to-dos/`
